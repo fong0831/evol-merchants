@@ -2,425 +2,472 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EVOL 合作商家名單</title>
+<meta name="robots" content="noindex, nofollow">
+
 <style>
-:root{
-  --bg:#f4f5f7; --card:#fff; --ink:#1d2330; --muted:#6b7280; --line:#e3e6eb;
-  --brand:#1f3864; --brand2:#2f5596; --ok:#1e7b45; --okbg:#e3f4ea; --wait:#9a5b00; --waitbg:#fff3d6;
-  --danger:#b42318; --radius:12px;
-}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Heiti TC",system-ui,sans-serif;font-size:16px}
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f7,#12151c);--card:light-dark(#fff,#1b2029);--ink:light-dark(#1b2130,#e8ebf1);--muted:light-dark(#4f5664,#a9b0bd);--line:light-dark(#e1e4ea,#2c3340);--brand:#1f3864;--brand2:light-dark(#2f5596,#7da2e6);
+--wait:light-dark(#8a5300,#f1c27a);--waitbg:light-dark(#fff1d6,#3a2c12);--go:light-dark(#0c447c,#9cc6f2);--gobg:light-dark(#e3effb,#142b44);--sign:light-dark(#3c3489,#c3bdf6);--signbg:light-dark(#ebe9fc,#2a2650);--no:light-dark(#8f2222,#f2a3a3);--nobg:light-dark(#fbe7e7,#3e1b1b);--ok:light-dark(#1e7b45,#7fd3a1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 .hidden{display:none!important}
-
-/* 登入 */
-#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.login-box{background:var(--card);width:100%;max-width:360px;border-radius:16px;padding:28px 24px;
-  box-shadow:0 8px 30px rgba(20,30,60,.08)}
-.login-box h1{font-size:20px;margin:0 0 4px;color:var(--brand)}
-.login-box p{margin:0 0 20px;color:var(--muted);font-size:14px}
-
-label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--brand2);outline-offset:-1px;border-color:transparent}
-textarea{min-height:90px;resize:vertical}
-.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:600;cursor:pointer;background:#e8ebf1}
-.btn.primary{background:var(--brand);color:#fff}
-.btn.danger{background:#fdecea;color:var(--danger)}
-.btn:disabled{opacity:.55;cursor:default}
-.btn.block{width:100%;margin-top:20px}
-.err{color:var(--danger);font-size:14px;margin-top:12px;min-height:1em}
-
-/* 主畫面 */
-header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;
-  padding:12px 16px;display:flex;align-items:center;gap:10px}
-header h1{font-size:17px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header .who{font-size:13px;opacity:.85}
-header .btn{background:rgba(255,255,255,.15);color:#fff;padding:7px 12px;font-size:14px}
-main{max-width:1100px;margin:0 auto;padding:14px 14px 100px}
-
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.stat{background:var(--card);border-radius:var(--radius);padding:10px 12px;border:2px solid transparent;cursor:pointer;text-align:left}
-.stat.on{border-color:var(--brand2)}
-.stat b{display:block;font-size:22px}
-.stat span{font-size:12px;color:var(--muted)}
-.bar{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ok)}
-
-.tools{display:grid;grid-template-columns:1fr 140px 140px 180px;gap:8px;margin-bottom:8px}
-.tools2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;
-  font-size:14px;color:var(--muted)}
-.tools2 .btn{font-size:14px;padding:8px 12px}
-
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
-.card{background:var(--card);border-radius:var(--radius);padding:14px;cursor:pointer;border:1px solid var(--line);
-  display:flex;flex-direction:column;gap:8px}
-.card:hover{border-color:var(--brand2)}
-.card .top{display:flex;align-items:flex-start;gap:8px}
-.card h3{margin:0;font-size:17px;flex:1;word-break:break-all}
-.tag{font-size:12px;padding:3px 8px;border-radius:999px;background:#eef1f7;color:var(--brand);white-space:nowrap}
-.st{font-size:12px;padding:3px 8px;border-radius:999px;font-weight:700;white-space:nowrap}
-.st.done{background:var(--okbg);color:var(--ok)}
-.st.wait{background:var(--waitbg);color:var(--wait)}
-.card .row{font-size:14px;white-space:pre-wrap;word-break:break-word}
-.card .row em{font-style:normal;color:var(--muted);margin-right:4px}
-.card .reason{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.card .meta{font-size:12px;color:var(--muted);margin-top:auto}
-.empty{grid-column:1 / -1;text-align:center;color:var(--muted);padding:40px 10px}
-
-.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;border:0;
-  background:var(--brand);color:#fff;border-radius:999px;padding:14px 20px;font-weight:700;font-size:16px;
-  box-shadow:0 6px 18px rgba(31,56,100,.35);cursor:pointer}
-
-/* 表單視窗 */
-.mask{position:fixed;inset:0;background:rgba(15,20,35,.45);z-index:10;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;
-  padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
-@media(min-width:700px){.mask{align-items:center}.sheet{border-radius:16px}}
-.sheet h2{margin:0 0 4px;font-size:19px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.seg button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:11px;font-weight:600;cursor:pointer}
-.seg button.on[data-v="已聯繫"]{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
-.seg button.on[data-v="尚未聯繫"]{border-color:var(--wait);background:var(--waitbg);color:var(--wait)}
-.acts{display:flex;gap:8px;margin-top:20px}
-.acts .grow{flex:1}
-.audit{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6}
-.hint{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
-
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1d2330;color:#fff;
-  padding:10px 16px;border-radius:10px;font-size:14px;z-index:20;max-width:90vw;text-align:center}
-.loading{opacity:.6;pointer-events:none}
-footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
-
-@media(max-width:700px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .tools{grid-template-columns:1fr 1fr}
-  .tools #q{grid-column:1 / -1}
-  .tools #sort{grid-column:1 / -1}
-  .list{grid-template-columns:1fr}
-  header .who{display:none}
-}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<!-- 登入畫面 -->
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;flex:1 1 160px;font-weight:700}
+header label{font-size:13px;opacity:.85}
+header select{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px 10px;font-size:15px;max-width:100%}
+header option{color:#1b2130}
+.demo{background:var(--waitbg);color:var(--wait);font-size:13px;padding:8px 14px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.demo button{border:0;background:transparent;color:inherit;text-decoration:underline;cursor:pointer;font-size:13px;padding:4px}
+.tabs{display:flex;gap:6px;max-width:1100px;margin:12px auto 0;padding:0 14px}
+.tabs button{flex:1;border:0;border-radius:10px;padding:10px;background:var(--card);font-weight:700;cursor:pointer;min-height:44px}
+.tabs button.on{background:var(--brand);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 110px}
+</style>
 <section id="login" class="hidden">
-  <form class="login-box" id="loginForm" autocomplete="on">
+  <form class="lbox" id="loginForm" autocomplete="on">
     <h1>EVOL 合作商家名單</h1>
     <p>請用管理員給你的帳號登入</p>
-    <label for="lu">帳號</label>
-    <input id="lu" name="username" autocomplete="username" required>
-    <label for="lp">密碼</label>
-    <input id="lp" name="password" type="password" autocomplete="current-password" required>
-    <button class="btn primary block" id="loginBtn">登入</button>
+    <label class="l" for="lu">帳號</label><input id="lu" name="username" autocomplete="username">
+    <label class="l" for="lp">密碼</label><input id="lp" name="password" type="password" autocomplete="current-password">
+    <button class="btn pri" id="loginBtn" style="width:100%;margin-top:18px">登入</button>
     <div class="err" id="loginErr"></div>
   </form>
 </section>
+<div id="app" class="hidden">
+<header>
+  <h1>EVOL 合作商家名單</h1>
+  <span id="whoName" style="font-size:13px;opacity:.9"></span>
+  <button id="logoutBtn" type="button" style="border:0;border-radius:10px;padding:8px 12px;background:rgba(255,255,255,.15);color:#fff;font-weight:700;cursor:pointer">登出</button>
+</header>
+<div class="tabs"><button id="tabList" class="on" type="button">名單</button><button id="tabStats" type="button">統計</button></div>
 
-<!-- 主畫面 -->
-<section id="app" class="hidden">
-  <header>
-    <h1>EVOL 合作商家名單</h1>
-    <span class="who" id="who"></span>
-    <button class="btn" id="logoutBtn">登出</button>
-  </header>
-  <main>
-    <div class="stats" id="stats"></div>
-    <div class="tools">
-      <input id="q" type="search" placeholder="搜尋商家名稱、聯絡資訊、合作可能性">
-      <select id="fCat"><option value="">全部類別</option></select>
-      <select id="fSt"><option value="">全部狀態</option></select>
-      <select id="sort">
-        <option value="updated">排序：最近更新</option>
-        <option value="created">排序：最近新增</option>
-        <option value="name">排序：商家名稱</option>
-      </select>
-    </div>
-    <div class="tools2">
-      <span id="count"></span>
-      <span>
-        <button class="btn" id="refreshBtn">重新整理</button>
-        <button class="btn" id="exportBtn">匯出 Excel</button>
-      </span>
-    </div>
-    <div class="list" id="list"></div>
-    <footer>EVOL 合作商家名單 前端 v2<span id="beVer"></span></footer>
-  </main>
-  <button class="fab" id="addBtn">＋ 新增商家</button>
+<style>
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.tile{background:var(--card);border:2px solid transparent;border-radius:12px;padding:10px;text-align:left;cursor:pointer;min-height:64px}
+.tile.on{border-color:var(--brand2)}
+.tile b{display:block;font-size:22px;line-height:1.2}
+.tile span{font-size:12px;color:var(--muted)}
+.rates{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:4px 2px 12px}
+.rates b{color:var(--ink)}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,150px);gap:8px;margin-bottom:10px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--brand2);outline-offset:1px}
+@media(min-width:701px){.tools.nohand{grid-template-columns:minmax(0,1fr) repeat(2,150px)}}
+.count{font-size:14px;color:var(--muted);margin:0 2px 10px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left}
+.card .top{display:flex;gap:6px;align-items:flex-start}
+.card h3{margin:0;font-size:17px;flex:1;word-break:break-all}
+.tag{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--gobg);color:var(--go);white-space:nowrap}
+.st{font-size:12px;padding:3px 9px;border-radius:999px;font-weight:700;white-space:nowrap}
+.s-wait{background:var(--waitbg);color:var(--wait)}.s-go{background:var(--gobg);color:var(--go)}.s-sign{background:var(--signbg);color:var(--sign)}.s-no{background:var(--nobg);color:var(--no)}
+.row{font-size:14px;word-break:break-word}.row em{font-style:normal;color:var(--muted);margin-right:4px}
+.meta{font-size:12px;color:var(--muted)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 10px}
+.fab{position:fixed;right:16px;bottom:18px;z-index:6;border:0;background:var(--brand);color:#fff;border-radius:999px;padding:14px 20px;font-weight:700;font-size:16px;box-shadow:0 6px 18px rgba(31,56,100,.35);cursor:pointer}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tools{grid-template-columns:1fr 1fr}.tools #q{grid-column:1/-1}.list{grid-template-columns:1fr}}
+</style>
+<main>
+<section id="viewList">
+  <div class="tiles" id="tiles"></div>
+  <div class="rates" id="rates"></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="搜尋商家名稱、聯絡資訊、聯繫內容">
+    <select id="fCat" aria-label="產業類別"></select>
+    <select id="fHand" aria-label="經手業務"></select>
+    <select id="sort" aria-label="排序"><option value="u">排序：最近更新</option><option value="c">排序：最近新增</option><option value="n">排序：商家名稱</option></select>
+  </div>
+  <div class="count" id="count" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span id="countTxt"></span><span><button class="btn" id="refreshBtn" type="button" style="font-size:14px;padding:8px 12px">重新整理</button> <button class="btn" id="exportBtn" type="button" style="font-size:14px;padding:8px 12px">匯出 Excel</button></span></div>
+  <div class="list" id="list"></div>
 </section>
 
-<!-- 新增／編輯 -->
+<style>
+.sec{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}
+.sec h2{font-size:17px;margin:0 0 10px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:10px;padding:10px}
+.big b{display:block;font-size:22px}.big span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th{font-size:12px;color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0}
+.bars div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars i{display:block;height:12px;border-radius:6px;background:var(--no)}
+.bars s{display:block;background:var(--bg);border-radius:6px;text-decoration:none}
+</style>
+<section id="viewStats" class="hidden">
+  <div class="sec"><h2>全公司</h2><div class="big" id="sAll"></div><p class="note">名單轉換率＝已簽約 ÷ 名單總數。</p></div>
+  <div class="sec"><h2>依組別</h2><table id="sGrp"></table><p class="note">簽約數看「簽約業務」屬於哪些組；同時屬於兩組的業務，簽下的店兩組都算，所以各組加總會比全公司多。</p></div>
+  <div class="sec"><h2>依個人</h2><table id="sPer"></table><p class="note">簽約數只算「簽約業務」本人；經手未簽約是本人有聯繫紀錄、目前還沒簽的店；聯繫次數是本人記錄的聯繫，包含幫別人接手的店。</p></div>
+  <div class="sec"><h2>不簽約原因</h2><div class="bars" id="sWhy"></div></div>
+</section>
+<footer style="text-align:center;color:var(--muted);font-size:12px;margin-top:24px">EVOL 合作商家名單 前端 v4<span id="beVer"></span></footer>
+</main>
+<button class="fab" id="addBtn" type="button">＋ 新增商家</button>
+</div>
+
+<style>
+.mask{position:fixed;inset:0;background:rgba(10,14,25,.5);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px 24px}
+@media(min-width:700px){.mask{align-items:center}.sheet{border-radius:16px}}
+.sheet h2{margin:0 0 6px;font-size:19px}
+label.l{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+.hint{font-weight:400;font-size:12px;color:var(--muted);margin-left:6px}
+textarea{min-height:70px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer;min-height:40px}
+.chips button.on{border-color:var(--brand2);background:var(--gobg);color:var(--go);font-weight:700}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px 2px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px}
+.seg button.on[data-c="0"]{border-color:var(--wait);background:var(--waitbg);color:var(--wait)}
+.seg button.on[data-c="1"]{border-color:var(--go);background:var(--gobg);color:var(--go)}
+.seg button.on[data-v="未簽約"]{border-color:var(--go);background:var(--gobg);color:var(--go)}
+.seg button.dim{opacity:.45}
+.seg button.on[data-v="已簽約"]{border-color:var(--sign);background:var(--signbg);color:var(--sign)}
+.seg button.on[data-v="不簽約"]{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.sub{background:light-dark(#e9edf4,#232a36);border-radius:12px;padding:10px 12px;margin-top:10px}
+.log{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand2);border-radius:0 10px 10px 0;padding:8px 10px;margin:8px 0;font-size:15px;color:var(--ink)}
+.log .h{font-size:13px;color:var(--ink);font-weight:700;margin-bottom:2px}
+.logform{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.logform textarea{grid-column:1/-1}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;background:light-dark(#e6e9ef,#2a303c);min-height:44px}
+.btn.pri{background:var(--brand);color:#fff}
+.btn.dan{background:var(--nobg);color:var(--no)}
+.acts{display:flex;gap:8px;margin-top:18px}.acts .grow{flex:1}
+.err{color:var(--no);font-size:14px;margin-top:10px;min-height:1em}
+.audit{font-size:12px;color:var(--muted);margin-top:12px}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.lbox{background:var(--card);width:100%;max-width:360px;border-radius:16px;padding:26px 22px}
+.lbox h1{font-size:20px;margin:0 0 4px;color:var(--brand2)}.lbox p{margin:0 0 6px;color:var(--muted);font-size:14px}
+.loading{opacity:.6;pointer-events:none}
+#toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#1b2130;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;max-width:90vw;text-align:center}
+</style>
 <div class="mask hidden" id="mask">
-  <form class="sheet" id="itemForm">
-    <h2 id="formTitle">新增商家</h2>
-    <label for="fName">商家名稱 <span class="hint">商家或品牌名稱（必填）</span></label>
-    <input id="fName" maxlength="200" required>
-    <label for="fCategory">產業類別</label>
+  <form class="sheet" id="form" novalidate>
+    <h2 id="fTitle">新增商家</h2>
+    <label class="l" for="fName">商家名稱<span class="hint">必填</span></label>
+    <input id="fName" maxlength="200">
+    <label class="l" for="fCategory">產業類別</label>
     <select id="fCategory"></select>
-    <label for="fContact">聯絡資訊 <span class="hint">電話、官方 LINE 或其他管道</span></label>
-    <textarea id="fContact" maxlength="2000" style="min-height:70px"></textarea>
-    <label for="fReason">合作可能性 <span class="hint">為什麼適合 EVOL</span></label>
+    <label class="l" for="fContact">聯絡資訊<span class="hint">電話、官方 LINE 或其他管道</span></label>
+    <textarea id="fContact" maxlength="2000"></textarea>
+    <label class="l" for="fReason">合作可能性<span class="hint">為什麼適合 EVOL</span></label>
     <textarea id="fReason" maxlength="2000"></textarea>
-    <label>目前狀態</label>
-    <div class="seg" id="fStatus"></div>
+    <div class="meta" id="fHandsInfo" style="margin-top:12px"></div>
+    <label class="l">聯繫狀態<span class="hint">記錄第一次聯繫後，會自動變成已聯繫</span></label>
+    <div class="seg two" id="fContacted"><button type="button" data-c="0">未聯繫</button><button type="button" data-c="1">已聯繫</button></div>
+    <div id="resultBox"><label class="l">簽約結果</label><div class="seg" id="fStatus"></div></div>
+    <div class="sub hidden" id="signBox">
+      <label class="l" for="fSigner" style="margin-top:0">簽約業務<span class="hint">業績只算這一位；從經手過這家店的人裡選</span></label>
+      <select id="fSigner"></select>
+    </div>
+    <div class="sub hidden" id="noBox">
+      <label class="l" for="fNo" style="margin-top:0">不簽約原因</label>
+      <select id="fNo"></select>
+      <label class="l" for="fNoNote">說明<span class="hint" id="noHint">選填</span></label>
+      <textarea id="fNoNote" maxlength="1000"></textarea>
+    </div>
+    <div id="logArea"></div>
+    <div class="err" id="fErr"></div>
     <div class="audit" id="audit"></div>
     <div class="acts">
-      <button type="button" class="btn danger hidden" id="delBtn">刪除</button>
+      <button type="button" class="btn dan hidden" id="delBtn">刪除</button>
       <span class="grow"></span>
       <button type="button" class="btn" id="cancelBtn">取消</button>
-      <button class="btn primary" id="saveBtn">儲存</button>
+      <button type="submit" class="btn pri">儲存</button>
     </div>
   </form>
 </div>
 
+<div class="mask hidden" id="askMask"><div class="sheet" style="max-width:420px"><p id="askMsg" style="margin:4px 0 0;line-height:1.7"></p>
+<div class="acts"><span class="grow"></span><button type="button" class="btn" id="askNo">取消</button><button type="button" class="btn pri" id="askYes">確定</button></div></div></div>
 <div id="toast" class="hidden"></div>
 
 <script>
+{
 /* ===== 部署時只要改這一行：貼上 Apps Script 的「網頁應用程式網址」 ===== */
 const API_URL = "https://script.google.com/macros/s/AKfycbzg0QDNRnaY458T144_EWEQ-qCAbmtE1Ps-fx4V8Ny_ZtXu5EPKV1lH5vR-ikYbBEs/exec";
 /* =================================================================== */
 
 const $ = s => document.querySelector(s);
-const state = { token: null, user: null, items: [], cats: [], statuses: ['尚未聯繫','已聯繫'],
-  editing: null, formStatus: '尚未聯繫', statFilter: '' };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ORDER = ['已簽約','未簽約','不簽約','未聯繫'];
+const SCLS = {'未聯繫':'s-wait','未簽約':'s-go','已簽約':'s-sign','不簽約':'s-no'};
+const pad = n => String(n).padStart(2,'0');
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const pct = (a,b) => b ? (Math.round(a / b * 1000) / 10) + '%' : '—';
+const st = { token:null, user:null, users:[], cats:[], results:['已簽約','未簽約','不簽約'], reasons:[], methods:[], items:[] };
+const handsOf = i => [...new Set(i.logs.map(l => l.by))];
+const uName = id => { const u = st.users.find(x => x.username === id); return u ? u.name : id; };
+const isAdmin = () => st.user.roles.includes('管理員');
+const isLead = () => st.user.roles.some(r => r === '管理員' || r === '組長');
 
-const store = {
-  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
-  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} },
-  del(k){ try { localStorage.removeItem(k); } catch(e){} }
-};
-
-function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+const ls = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }, del(k){ try { localStorage.removeItem(k); } catch(e){} } };
 
 let toastT;
-function toast(msg, ms=2600){
-  const t = $('#toast'); t.textContent = msg; t.classList.remove('hidden');
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), ms);
-}
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), 2600); }
+function ask(msg, yesOnly){ return new Promise(res => { $('#askMsg').textContent = msg; $('#askNo').classList.toggle('hidden', !!yesOnly); $('#askMask').classList.remove('hidden');
+  const done = v => { $('#askMask').classList.add('hidden'); res(v); }; $('#askYes').onclick = () => done(true); $('#askNo').onclick = () => done(false); }); }
 
 async function api(action, data = {}){
-  if (!/^https:\/\//.test(API_URL)) throw new Error('網頁還沒設定 Apps Script 網址（index.html 裡的 API_URL）');
+  if (!/^https:\/\//.test(API_URL)) throw new Error('網頁還沒設定 Apps Script 網址（API_URL）');
   let r;
-  try {
-    r = await fetch(API_URL, { method:'POST', redirect:'follow',
-      headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({ action, token: state.token, ...data }) });
-  } catch(e){ throw new Error('連不上伺服器，請檢查網路後再試'); }
-  let j;
-  try { j = await r.json(); } catch(e){ throw new Error('伺服器回應格式錯誤，請確認 Apps Script 部署設定'); }
-  if (!j.ok && j.code === 'AUTH'){ showLogin(j.error); const e = new Error(j.error); e.code='AUTH'; throw e; }
+  try { r = await fetch(API_URL, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action, token: st.token, ...data }) }); }
+  catch(e){ throw new Error('連不上伺服器，請檢查網路後再試'); }
+  let j; try { j = await r.json(); } catch(e){ throw new Error('伺服器回應格式錯誤，請確認 Apps Script 部署設定'); }
+  if (!j.ok && j.code === 'AUTH'){ showLogin(j.error); const e = new Error(j.error); e.code = 'AUTH'; throw e; }
   return j;
 }
 
 /* ----- 登入 ----- */
 function showLogin(msg){
-  state.token = null; store.del('evol_token');
-  $('#app').classList.add('hidden'); $('#mask').classList.add('hidden');
-  $('#login').classList.remove('hidden');
-  $('#loginErr').textContent = msg || '';
-  $('#lu').value = store.get('evol_user') || '';
+  st.token = null; ls.del('evol_token');
+  $('#app').classList.add('hidden'); $('#mask').classList.add('hidden'); $('#login').classList.remove('hidden');
+  $('#loginErr').textContent = msg || ''; $('#lu').value = ls.get('evol_user') || '';
 }
-
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const btn = $('#loginBtn'); btn.disabled = true; btn.textContent = '登入中…'; $('#loginErr').textContent = '';
+  const b = $('#loginBtn'); b.disabled = true; b.textContent = '登入中…'; $('#loginErr').textContent = '';
   try {
     const j = await api('login', { username: $('#lu').value, password: $('#lp').value });
     if (!j.ok) throw new Error(j.error);
-    state.token = j.token; store.set('evol_token', j.token); store.set('evol_user', $('#lu').value.trim());
-    $('#lp').value = '';
+    st.token = j.token; ls.set('evol_token', j.token); ls.set('evol_user', $('#lu').value.trim()); $('#lp').value = '';
     await boot();
   } catch(err){ $('#loginErr').textContent = err.message; }
-  finally { btn.disabled = false; btn.textContent = '登入'; }
+  finally { b.disabled = false; b.textContent = '登入'; }
 });
-
-$('#logoutBtn').addEventListener('click', async () => {
-  try { await api('logout'); } catch(e){}
-  showLogin('已登出');
-});
+$('#logoutBtn').onclick = async () => { try { await api('logout'); } catch(e){} showLogin('已登出'); };
 
 async function boot(){
   const j = await api('init');
   if (!j.ok) throw new Error(j.error);
-  state.user = j.user; state.cats = j.categories; state.statuses = j.statuses; state.items = j.items;
-  $('#who').textContent = `${j.user.name}（${j.user.role}）`;
+  Object.assign(st, { user:j.user, users:j.users, cats:j.categories, results:j.results, reasons:j.reasons, methods:j.methods, items:j.items });
+  $('#whoName').textContent = `${j.user.name}（${j.user.roles.join('、')}）`;
   $('#beVer').textContent = `／後端 ${j.version}`;
-  fillSelect($('#fCat'), state.cats, '全部類別');
-  fillSelect($('#fSt'), state.statuses, '全部狀態');
+  $('#fCat').innerHTML = '<option value="">全部類別</option>' + st.cats.map(c => `<option>${esc(c)}</option>`).join('');
+  $('#fHand').innerHTML = '<option value="">全部經手業務</option>' + st.users.map(u => `<option value="${esc(u.username)}">${esc(u.name)}</option>`).join('');
+  $('#fCategory').innerHTML = '<option value="">（未選）</option>' + st.cats.map(c => `<option>${esc(c)}</option>`).join('');
+  $('#fNo').innerHTML = '<option value="">請選擇</option>' + st.reasons.map(r => `<option>${esc(r)}</option>`).join('');
+  $('#fStatus').innerHTML = st.results.map(s => `<button type="button" data-v="${esc(s)}">${esc(s)}</button>`).join('');
+  $('#fStatus').querySelectorAll('button').forEach(b => b.onclick = () => { draft.status = b.dataset.v; $('#fErr').textContent = ''; paint(); });
   $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
   render();
 }
 
-function fillSelect(sel, opts, allLabel){
-  const cur = sel.value;
-  sel.innerHTML = `<option value="">${esc(allLabel)}</option>` + opts.map(o => `<option>${esc(o)}</option>`).join('');
-  sel.value = opts.includes(cur) ? cur : '';
+/* ----- 分頁 ----- */
+function tab(which){
+  $('#tabList').classList.toggle('on', which === 'list'); $('#tabStats').classList.toggle('on', which === 'stats');
+  $('#viewList').classList.toggle('hidden', which !== 'list'); $('#viewStats').classList.toggle('hidden', which !== 'stats');
+  $('#addBtn').classList.toggle('hidden', which !== 'list');
+  if (which === 'stats') renderStats();
 }
+$('#tabList').onclick = () => tab('list'); $('#tabStats').onclick = () => tab('stats');
 
-/* ----- 列表 ----- */
+/* ----- 名單 ----- */
+let fStatus = '';
+['#q','#fCat','#fHand','#sort'].forEach(s => $(s).addEventListener('input', render));
 function filtered(){
-  const q = $('#q').value.trim().toLowerCase();
-  const cat = $('#fCat').value, st = $('#fSt').value || state.statFilter;
-  let arr = state.items.filter(it =>
-    (!cat || it.category === cat) && (!st || it.status === st) &&
-    (!q || [it.name, it.contact, it.reason, it.category, it.createdBy, it.updatedBy].join(' ').toLowerCase().includes(q)));
-  const s = $('#sort').value;
-  if (s === 'name') arr.sort((a,b) => a.name.localeCompare(b.name, 'zh-Hant'));
-  else if (s === 'created') arr.sort((a,b) => b.createdAt.localeCompare(a.createdAt));
-  else arr.sort((a,b) => b.updatedAt.localeCompare(a.updatedAt));
-  return arr;
+  const q = $('#q').value.trim().toLowerCase(), cat = $('#fCat').value, h = isLead() ? $('#fHand').value : '', so = $('#sort').value;
+  const arr = st.items.filter(i => (!fStatus || i.status === fStatus) && (!cat || i.category === cat) && (!h || handsOf(i).includes(h)) &&
+    (!q || [i.name, i.contact, i.reason, i.noNote, ...i.logs.map(l => l.note)].join(' ').toLowerCase().includes(q)));
+  return arr.sort(so === 'n' ? (a,b) => a.name.localeCompare(b.name,'zh-Hant') : so === 'c' ? (a,b) => b.createdAt.localeCompare(a.createdAt) : (a,b) => b.updatedAt.localeCompare(a.updatedAt));
 }
-
 function render(){
-  const all = state.items.length;
-  const done = state.items.filter(i => i.status === '已聯繫').length;
-  const wait = state.items.filter(i => i.status === '尚未聯繫').length;
-  const pct = all ? Math.round(done / all * 1000) / 10 : 0;
-  const sf = state.statFilter;
-  $('#stats').innerHTML = `
-    <button class="stat ${sf===''?'on':''}" data-f=""><b>${all}</b><span>商家總數</span></button>
-    <button class="stat ${sf==='已聯繫'?'on':''}" data-f="已聯繫"><b>${done}</b><span>已聯繫</span></button>
-    <button class="stat ${sf==='尚未聯繫'?'on':''}" data-f="尚未聯繫"><b>${wait}</b><span>尚未聯繫</span></button>
-    <div class="stat" style="cursor:default"><b>${pct}%</b><span>聯繫進度</span><div class="bar"><i style="width:${pct}%"></i></div></div>`;
-  $('#stats').querySelectorAll('button.stat').forEach(b => b.onclick = () => {
-    state.statFilter = b.dataset.f; $('#fSt').value = ''; render(); });
-
+  const lead = isLead();
+  $('#fHand').classList.toggle('hidden', !lead); $('.tools').classList.toggle('nohand', !lead);
+  const cnt = s => st.items.filter(i => i.status === s).length, all = st.items.length;
+  $('#tiles').innerHTML = [...ORDER.map(s => [s, cnt(s), s]), ['', all, '總數']]
+    .map(([f,n,l]) => `<button type="button" class="tile ${fStatus===f?'on':''}" data-f="${f}"><b>${n}</b><span>${l}</span></button>`).join('');
+  $('#tiles').querySelectorAll('.tile').forEach(b => b.onclick = () => { fStatus = b.dataset.f; render(); });
+  $('#rates').innerHTML = `<span>名單轉換率 <b>${pct(cnt('已簽約'), all)}</b></span>`;
   const arr = filtered();
-  $('#count').textContent = `顯示 ${arr.length} ／ ${all} 家`;
-  $('#list').innerHTML = arr.length ? arr.map(it => `
-    <div class="card" data-id="${esc(it.id)}" tabindex="0">
-      <div class="top">
-        <h3>${esc(it.name)}</h3>
-        ${it.category ? `<span class="tag">${esc(it.category)}</span>` : ''}
-        <span class="st ${it.status==='已聯繫'?'done':'wait'}">${esc(it.status)}</span>
-      </div>
-      ${it.contact ? `<div class="row"><em>聯絡</em>${esc(it.contact)}</div>` : ''}
-      ${it.reason ? `<div class="row reason"><em>合作</em>${esc(it.reason)}</div>` : ''}
-      <div class="meta">最後修改：${esc(it.updatedBy)}　${esc(it.updatedAt.slice(0,16))}</div>
-    </div>`).join('')
-    : `<div class="empty">${all ? '沒有符合條件的商家' : '還沒有商家資料，按右下角「＋ 新增商家」開始'}</div>`;
-  $('#list').querySelectorAll('.card').forEach(c => {
-    c.onclick = () => openForm(state.items.find(i => i.id === c.dataset.id));
-    c.onkeydown = e => { if (e.key === 'Enter') c.click(); };
-  });
+  $('#countTxt').textContent = `顯示 ${arr.length} ／ ${all} 家`;
+  $('#list').innerHTML = arr.length ? arr.map(i => {
+    const last = i.logs[i.logs.length - 1], hands = handsOf(i);
+    return `<button type="button" class="card" data-id="${esc(i.id)}">
+      <div class="top"><h3>${esc(i.name)}</h3>${i.category ? `<span class="tag">${esc(i.category)}</span>` : ''}<span class="st ${SCLS[i.status]}">${esc(i.status)}</span></div>
+      ${hands.length ? `<div class="row"><em>經手</em>${esc(hands.map(uName).join('、'))}</div>` : ''}
+      ${i.status === '已簽約' ? `<div class="row"><em>簽約業務</em>${esc(uName(i.signer))}</div>` : ''}
+      ${i.status === '不簽約' ? `<div class="row"><em>原因</em>${esc(i.no)}${i.noNote ? '｜' + esc(i.noNote) : ''}</div>` : ''}
+      ${last ? `<div class="row"><em>第 ${i.logs.length} 次</em>${esc(last.date.slice(5))} ${esc(uName(last.by))}（${esc(last.method)}）：${esc(last.note)}</div>` : '<div class="meta">還沒有聯繫紀錄</div>'}
+      <div class="meta">最後修改：${esc(i.updatedBy)}　${esc(i.updatedAt.slice(0,16))}</div></button>`;
+  }).join('') : `<div class="empty">${all ? '沒有符合條件的商家' : '還沒有商家，按右下角「＋ 新增商家」開始'}</div>`;
+  $('#list').querySelectorAll('.card').forEach(c => c.onclick = () => openForm(st.items.find(i => i.id === c.dataset.id)));
+  if (!$('#viewStats').classList.contains('hidden')) renderStats();
 }
 
-['#q','#fCat','#fSt','#sort'].forEach(s => $(s).addEventListener('input', () => {
-  if (s === '#fSt') state.statFilter = '';
-  render();
-}));
+/* ----- 統計 ----- */
+function renderStats(){
+  const items = st.items, all = items.length, cnt = s => items.filter(i => i.status === s).length;
+  const sg = items.filter(i => i.status === '已簽約'), logs = items.flatMap(i => i.logs);
+  $('#sAll').innerHTML = [...ORDER.map(s => [cnt(s), s]), [all,'名單總數'], [pct(sg.length, all),'名單轉換率']]
+    .map(([v,l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
+  const groups = [...new Set(st.users.flatMap(u => u.groups))].sort();
+  $('#sGrp').innerHTML = '<tr><th>組別</th><th>成員</th><th>簽約數</th><th>聯繫次數</th></tr>' + (groups.length ? groups.map(g => {
+    const ids = st.users.filter(u => u.groups.includes(g)).map(u => u.username);
+    return `<tr><td>${esc(g)} 組</td><td>${ids.length}</td><td>${sg.filter(i => ids.includes(i.signer)).length}</td><td>${logs.filter(l => ids.includes(l.by)).length}</td></tr>`;
+  }).join('') : '<tr><td colspan="4" style="text-align:left">「帳號」工作表還沒有填組別</td></tr>');
+  $('#sPer').innerHTML = '<tr><th>姓名（組別）</th><th>簽約數</th><th>經手未簽約</th><th>聯繫次數</th></tr>' +
+    st.users.filter(u => u.enabled || logs.some(l => l.by === u.username)).map(u => `<tr><td>${esc(u.name)}${u.groups.length ? '（' + esc(u.groups.join('、')) + '）' : ''}</td><td>${sg.filter(i => i.signer === u.username).length}</td>
+      <td>${items.filter(i => i.status === '未簽約' && handsOf(i).includes(u.username)).length}</td><td>${logs.filter(l => l.by === u.username).length}</td></tr>`).join('');
+  const nos = items.filter(i => i.status === '不簽約'); const max = Math.max(1, ...st.reasons.map(r => nos.filter(i => i.no === r).length));
+  $('#sWhy').innerHTML = st.reasons.map(r => { const n = nos.filter(i => i.no === r).length;
+    return `<div><span>${esc(r)}</span><s><i style="width:${n / max * 100}%"></i></s><span>${n}</span></div>`; }).join('');
+}
 
 async function refresh(quiet){
-  try {
-    const j = await api('list');
-    if (!j.ok) throw new Error(j.error);
-    state.items = j.items; render();
-    if (!quiet) toast('已更新到最新資料');
-  } catch(e){ if (e.code !== 'AUTH' && !quiet) toast(e.message); }
+  try { const j = await api('list'); if (!j.ok) throw new Error(j.error); st.items = j.items; render(); if (!quiet) toast('已更新到最新資料'); }
+  catch(e){ if (e.code !== 'AUTH' && !quiet) toast(e.message); }
 }
-$('#refreshBtn').addEventListener('click', () => refresh(false));
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && state.token && $('#mask').classList.contains('hidden')) refresh(true);
-});
+$('#refreshBtn').onclick = () => refresh(false);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && st.token && $('#mask').classList.contains('hidden')) refresh(true); });
 
 /* ----- 表單 ----- */
-function setStatus(v){
-  state.formStatus = v;
-  $('#fStatus').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+let ed = null, draft = null;
+$('#fContacted').querySelectorAll('button').forEach(b => b.onclick = () => {
+  const has = contactedNow();
+  if (b.dataset.c === '1' && !has) $('#fErr').textContent = '要先在下方記錄一次聯繫，才會變成已聯繫';
+  if (b.dataset.c === '0' && has) $('#fErr').textContent = '已經聯繫過，不能改回未聯繫';
+});
+$('#fNo').onchange = () => { draft.no = $('#fNo').value; paint(); };
+$('#fSigner').onchange = () => { draft.signer = $('#fSigner').value; };
+const allLogs = () => [...(ed ? ed.logs : []), ...draft.pending];
+const contactedNow = () => allLogs().length > 0 || (ed && ed.status !== '未聯繫');
+
+function paint(){
+  const logs = allLogs(), contacted = contactedNow(), hands = [...new Set(logs.map(l => l.by))];
+  if (contacted && draft.status === '未聯繫') draft.status = '未簽約';
+  if (!contacted) draft.status = '未聯繫';
+  $('#fContacted').querySelectorAll('button').forEach(b => { const on = (b.dataset.c === '1') === contacted; b.classList.toggle('on', on); b.classList.toggle('dim', !on); });
+  $('#resultBox').classList.toggle('hidden', !contacted);
+  $('#fStatus').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === draft.status));
+  $('#fHandsInfo').textContent = '經手業務（自動）：' + (hands.length ? hands.map(uName).join('、') : '尚無') + '。有記錄聯繫的人，會自動列為經手業務。';
+  $('#signBox').classList.toggle('hidden', draft.status !== '已簽約');
+  $('#noBox').classList.toggle('hidden', draft.status !== '不簽約');
+  if (draft.status === '已簽約'){
+    if (!hands.includes(draft.signer)) draft.signer = hands.includes(st.user.username) ? st.user.username : (hands[0] || '');
+    $('#fSigner').innerHTML = hands.length ? hands.map(id => `<option value="${esc(id)}">${esc(uName(id))}</option>`).join('') : '<option value="">請先在下方記錄一次聯繫</option>';
+    $('#fSigner').value = draft.signer;
+  }
+  $('#fNo').value = draft.no;
+  $('#noHint').textContent = draft.no === '其他' ? '選「其他」時必填' : '選填';
+  $('#logArea').innerHTML = `<div class="sub"><label class="l" style="margin-top:0">聯繫紀錄（共 ${logs.length} 次）</label>
+    ${logs.map((l,k) => ({l,k})).reverse().map(({l,k}) => `<div class="log"><div class="h">第 ${k + 1} 次｜${esc(l.date)}｜${esc(uName(l.by))}｜${esc(l.method)}${l.id ? '' : '｜尚未儲存'}</div>${esc(l.note)}</div>`).join('') || '<div class="meta">還沒有紀錄</div>'}
+    <div class="logform"><input id="lDate" type="date" value="${today()}" aria-label="聯繫日期"><select id="lMethod" aria-label="聯繫方式">${st.methods.map(m => `<option>${esc(m)}</option>`).join('')}</select>
+    <textarea id="lNote" placeholder="這次聯繫的情況、對方反應" maxlength="1000"></textarea></div>
+    <button type="button" class="btn" id="lAdd" style="margin-top:8px;width:100%">＋ 記錄這次聯繫（記在 ${esc(st.user.name)} 名下）</button></div>`;
+  $('#lAdd').onclick = addLog;
 }
 
 function openForm(item){
-  state.editing = item || null;
-  $('#formTitle').textContent = item ? '編輯商家' : '新增商家';
-  const cats = [...state.cats];
-  if (item && item.category && !cats.includes(item.category)) cats.push(item.category);
-  $('#fCategory').innerHTML = `<option value="">（未選）</option>` + cats.map(c => `<option>${esc(c)}</option>`).join('');
-  $('#fName').value = item ? item.name : '';
-  $('#fCategory').value = item ? item.category : '';
-  $('#fContact').value = item ? item.contact : '';
-  $('#fReason').value = item ? item.reason : '';
-  $('#fStatus').innerHTML = state.statuses.map(s => `<button type="button" data-v="${esc(s)}">${esc(s)}</button>`).join('');
-  $('#fStatus').querySelectorAll('button').forEach(b => b.onclick = () => setStatus(b.dataset.v));
-  setStatus(item ? item.status : state.statuses[0]);
-  $('#audit').innerHTML = item ? `建立：${esc(item.createdBy)}　${esc(item.createdAt)}<br>最後修改：${esc(item.updatedBy)}　${esc(item.updatedAt)}` : '';
-  $('#delBtn').classList.toggle('hidden', !(item && state.user.role === '管理員'));
+  ed = item || null;
+  draft = item ? {status:item.status, signer:item.signer, no:item.no, pending:[]} : {status:'未聯繫', signer:'', no:'', pending:[]};
+  $('#fTitle').textContent = item ? '編輯商家' : '新增商家';
+  $('#fName').value = item ? item.name : ''; $('#fCategory').value = item ? item.category : '';
+  $('#fContact').value = item ? item.contact : ''; $('#fReason').value = item ? item.reason : '';
+  $('#fNoNote').value = item ? item.noNote : '';
+  $('#fErr').textContent = '';
+  $('#audit').textContent = item ? `建立：${item.createdBy} ${item.createdAt.slice(0,16)}｜最後修改：${item.updatedBy} ${item.updatedAt.slice(0,16)}` : '';
+  $('#delBtn').classList.toggle('hidden', !(item && isAdmin()));
+  paint();
   $('#mask').classList.remove('hidden');
-  if (!item) setTimeout(() => $('#fName').focus(), 50);
 }
-function closeForm(){ $('#mask').classList.add('hidden'); state.editing = null; }
+const closeForm = () => { $('#mask').classList.add('hidden'); ed = null; };
+$('#addBtn').onclick = () => openForm(null);
+$('#cancelBtn').onclick = closeForm;
 
-$('#addBtn').addEventListener('click', () => openForm(null));
-$('#cancelBtn').addEventListener('click', closeForm);
-$('#mask').addEventListener('click', e => { if (e.target.id === 'mask') closeForm(); });
+async function addLog(){
+  const note = $('#lNote').value.trim();
+  if (!note){ $('#fErr').textContent = '請先填這次聯繫的情況'; return; }
+  const log = { date: $('#lDate').value || today(), method: $('#lMethod').value, note };
+  if (!ed){ draft.pending.push({ ...log, by: st.user.username }); $('#fErr').textContent = ''; paint(); toast('已加入聯繫紀錄，按「儲存」後生效'); return; }
+  const form = $('#form'); form.classList.add('loading');
+  try {
+    const j = await api('log', { log: { ...log, itemId: ed.id } });
+    if (!j.ok){ if (j.code === 'CONFLICT'){ await ask(j.error, true); await refresh(true); closeForm(); return; } throw new Error(j.error); }
+    st.items = j.items; const fresh = st.items.find(i => i.id === ed.id);
+    if (fresh){ ed = fresh; if (draft.status === '未聯繫') draft.status = '未簽約'; }
+    render(); $('#fErr').textContent = ''; paint(); toast(`已記錄第 ${ed.logs.length} 次聯繫`);
+  } catch(e){ if (e.code !== 'AUTH') $('#fErr').textContent = e.message; }
+  finally { form.classList.remove('loading'); }
+}
 
 async function save(allowDup){
-  const ed = state.editing;
-  const item = { id: ed ? ed.id : '', updatedAt: ed ? ed.updatedAt : '', allowDup: !!allowDup,
-    name: $('#fName').value, category: $('#fCategory').value, contact: $('#fContact').value,
-    reason: $('#fReason').value, status: state.formStatus };
-  const form = $('#itemForm'); form.classList.add('loading');
+  const name = $('#fName').value.trim(), err = m => { $('#fErr').textContent = m; };
+  if (!name) return err('請填商家名稱');
+  if (draft.status === '已簽約' && !draft.signer) return err('請選簽約業務');
+  if (draft.status === '不簽約' && !draft.no) return err('請選不簽約原因');
+  if (draft.status === '不簽約' && draft.no === '其他' && !$('#fNoNote').value.trim()) return err('選「其他」時，請填說明');
+  const item = { id: ed ? ed.id : '', updatedAt: ed ? ed.updatedAt : '', allowDup: !!allowDup, name,
+    category: $('#fCategory').value, contact: $('#fContact').value, reason: $('#fReason').value,
+    status: draft.status, signer: draft.signer, no: draft.no, noNote: $('#fNoNote').value,
+    pendingLogs: draft.pending.map(l => ({ date:l.date, method:l.method, note:l.note })) };
+  const form = $('#form'); form.classList.add('loading');
   try {
     const j = await api('save', { item });
     if (!j.ok){
-      if (j.code === 'DUP'){ form.classList.remove('loading'); if (confirm(j.error)) return save(true); return; }
-      if (j.code === 'CONFLICT'){ alert(j.error); await refresh(true); closeForm(); return; }
+      if (j.code === 'DUP'){ form.classList.remove('loading'); if (await ask(j.error)) return save(true); return; }
+      if (j.code === 'CONFLICT'){ await ask(j.error, true); await refresh(true); closeForm(); return; }
       throw new Error(j.error);
     }
-    state.items = j.items; closeForm(); render(); toast(ed ? '已儲存修改' : '已新增商家');
-  } catch(e){ if (e.code !== 'AUTH') alert(e.message); }
+    const wasEdit = !!ed; st.items = j.items; closeForm(); render(); toast(wasEdit ? '已儲存' : '已新增商家');
+  } catch(e){ if (e.code !== 'AUTH') err(e.message); }
   finally { form.classList.remove('loading'); }
 }
-$('#itemForm').addEventListener('submit', e => { e.preventDefault(); save(false); });
+$('#form').addEventListener('submit', e => { e.preventDefault(); save(false); });
 
-$('#delBtn').addEventListener('click', async () => {
-  const ed = state.editing; if (!ed) return;
-  if (!confirm(`確定要刪除「${ed.name}」嗎？刪除後無法復原。`)) return;
-  try {
-    const j = await api('delete', { id: ed.id });
-    if (!j.ok) throw new Error(j.error);
-    state.items = j.items; closeForm(); render(); toast('已刪除');
-  } catch(e){ if (e.code !== 'AUTH') alert(e.message); }
-});
+$('#delBtn').onclick = async () => {
+  if (!ed || !(await ask(`確定要刪除「${ed.name}」嗎？連同聯繫紀錄一起刪除，無法復原。`))) return;
+  try { const j = await api('delete', { id: ed.id }); if (!j.ok) throw new Error(j.error); st.items = j.items; closeForm(); render(); toast('已刪除'); }
+  catch(e){ if (e.code !== 'AUTH') toast(e.message); }
+};
 
-/* ----- 匯出 ----- */
+/* ----- 匯出 Excel ----- */
 let xlsxReady;
 function loadXlsx(){
   if (window.XLSX) return Promise.resolve();
-  if (!xlsxReady) xlsxReady = new Promise((ok, bad) => {
-    const s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
-    s.onload = ok; s.onerror = () => { xlsxReady = null; bad(new Error('匯出元件載入失敗，請檢查網路後再試')); };
-    document.head.appendChild(s);
-  });
+  if (!xlsxReady) xlsxReady = new Promise((ok, bad) => { const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = ok;
+    s.onerror = () => { xlsxReady = null; bad(new Error('匯出元件載入失敗，請檢查網路後再試')); }; document.head.appendChild(s); });
   return xlsxReady;
 }
-$('#exportBtn').addEventListener('click', async () => {
-  const btn = $('#exportBtn'); btn.disabled = true; btn.textContent = '匯出中…';
+$('#exportBtn').onclick = async () => {
+  const b = $('#exportBtn'); b.disabled = true; b.textContent = '匯出中…';
   try {
     await loadXlsx();
-    const head = ['商家名稱','產業類別','聯絡資訊','合作可能性','目前狀態','建立者','建立時間','最後修改者','最後修改時間'];
-    const rows = [head].concat(filtered().map(i => [i.name,i.category,i.contact,i.reason,i.status,i.createdBy,i.createdAt,i.updatedBy,i.updatedAt].map(v => String(v ?? ''))));
-    const ws = XLSX.utils.aoa_to_sheet(rows);
-    ws['!cols'] = [24,12,30,40,10,10,19,10,19].map(w => ({ wch: w }));
+    const arr = filtered(), S = v => String(v ?? '');
+    const r1 = [['商家名稱','產業類別','聯絡資訊','合作可能性','狀態','簽約業務','不簽約原因','不簽約說明','聯繫次數','經手業務','建立者','建立時間','最後修改者','最後修改時間']]
+      .concat(arr.map(i => [i.name,i.category,i.contact,i.reason,i.status,i.signer ? uName(i.signer) : '',i.no,i.noNote,String(i.logs.length),handsOf(i).map(uName).join('、'),i.createdBy,i.createdAt,i.updatedBy,i.updatedAt].map(S)));
+    const r2 = [['商家名稱','第幾次','聯繫日期','聯繫者','方式','內容']]
+      .concat(arr.flatMap(i => i.logs.map((l,k) => [i.name, String(k + 1), l.date, uName(l.by), l.method, l.note].map(S))));
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, '商家名單');
-    const d = new Date(), p = n => String(n).padStart(2,'0');
-    XLSX.writeFile(wb, `EVOL合作商家名單_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}.xlsx`);
-  } catch(e){ alert(e.message || '匯出失敗'); }
-  finally { btn.disabled = false; btn.textContent = '匯出 Excel'; }
-});
+    const w1 = XLSX.utils.aoa_to_sheet(r1); w1['!cols'] = [22,10,26,30,8,10,16,20,8,16,10,19,10,19].map(w => ({wch:w}));
+    const w2 = XLSX.utils.aoa_to_sheet(r2); w2['!cols'] = [22,6,12,10,8,40].map(w => ({wch:w}));
+    XLSX.utils.book_append_sheet(wb, w1, '商家名單'); XLSX.utils.book_append_sheet(wb, w2, '聯繫紀錄');
+    const d = new Date();
+    XLSX.writeFile(wb, `EVOL合作商家名單_${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.xlsx`);
+  } catch(e){ toast(e.message || '匯出失敗'); }
+  finally { b.disabled = false; b.textContent = '匯出 Excel'; }
+};
 
 /* ----- 啟動 ----- */
 (async () => {
-  state.token = store.get('evol_token');
-  if (!state.token) return showLogin();
+  st.token = ls.get('evol_token');
+  if (!st.token) return showLogin();
   try { await boot(); } catch(e){ if (e.code !== 'AUTH') showLogin(e.message); }
 })();
+
+}
 </script>
 </body>
 </html>
